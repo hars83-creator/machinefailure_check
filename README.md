@@ -39,15 +39,9 @@ Example JSON:
 ## Threshold experiment - XGBoost
 At threshold 0.5: recall 0.7941, precision 0.6585, F1 0.7200, FN 14, FP 28. At 0.3: recall rises to 0.8088 and FN falls to 13, but precision falls to 0.5140, F1 falls to 0.6286, and FP rises to 52. Threshold 0.3 catches one additional failure but nearly doubles false alarms; 0.5 is the better default unless the plant establishes that one avoided missed failure is worth the extra inspections.
 
-## Lab questions
 1. Recall ranking: Logistic Regression > XGBoost > Random Forest. Precision ranking: Random Forest > XGBoost > Logistic Regression. They differ because the models trade sensitivity for false alarms differently.
 2. A false negative is usually more costly because a failing machine is missed. Recall should therefore be a major decision metric, considered with precision/PR-AUC to avoid unusable alert volume.
-3. Logistic Regression's low F1 and PR-AUC show that a simple linear decision boundary does not separate failure cases well enough under the class imbalance; nonlinear interactions are useful.
-4. Random Forest is much larger because it stores 300 decision trees and their nodes. Size matters for constrained devices, transfer/storage, startup time, and deployment updates.
-5. Model probabilities can differ because the algorithms learn different boundaries/calibration. If two say fail and one says OK, use the validated deployment model/threshold and operational risk policy rather than majority vote unless an ensemble was separately validated.
-6. For XGBoost, lowering 0.5 to 0.3 changes recall 0.7941 -> 0.8088, FN 14 -> 13, FP 28 -> 52, precision 0.6585 -> 0.5140, and F1 0.7200 -> 0.6286. I would keep 0.5 by default and lower it only if plant costs justify the extra false alarms.
-7. Deploy XGBoost: it has the best F1 (0.7200) and PR-AUC (0.8203), strong recall (0.7941), and only 14 false negatives while avoiding Logistic Regression's 339 false positives.
-8. Models are loaded once at startup so every request avoids disk I/O/deserialization overhead, reducing latency and resource use.
+3. Logistic Regression's low F1 and PR-AUC show that a simple linear decision boundary does not separate failure cases well enough under the class imbalance;
 
 ## Setup and run
 ```bash
